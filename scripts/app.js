@@ -171,6 +171,25 @@ function initKeyboardSection(kbData) {
     if (window.lucide) window.lucide.createIcons();
   }
 
+  // Global helper to highlight key combos (e.g. from quick pills)
+  window.highlightKeyCombo = function(keyArr) {
+    playKeyClick();
+    document.querySelectorAll('.kb-key').forEach(k => k.classList.remove('active-key'));
+    keyArr.forEach(k => {
+      const upper = k.toUpperCase();
+      const targetKeys = document.querySelectorAll(`.kb-key[data-key="${upper}"], .kb-key[data-key="${k}"]`);
+      targetKeys.forEach(tk => {
+        tk.classList.add('active-key');
+        setTimeout(() => tk.classList.remove('active-key'), 1200);
+      });
+    });
+
+    const detail = kbData.shortcuts.find(s => s.keys.some(k => keyArr.includes(k.toUpperCase()) || keyArr.includes(k)));
+    if (detail) {
+      updateInspector(`단축키: ${detail.action}`, detail.easyGuide, detail.tip);
+    }
+  };
+
   // Render Shortcuts Table with Interactive Row Click
   function renderShortcuts(filter = '') {
     if (!tableBody) return;
@@ -187,7 +206,7 @@ function initKeyboardSection(kbData) {
         <td><span class="section-badge" style="font-size:0.75rem">${s.category}</span></td>
         <td>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px">
-            ${s.keys.map(k => `<span class="key-badge">${k === 'SEARCH' ? '🔍 Everything' : k}</span>`).join('<span style="color:var(--text-muted); font-size:0.8rem">+</span>')}
+            ${s.keys.map(k => `<span class="key-badge">${k}</span>`).join('<span style="color:var(--text-muted); font-size:0.8rem">+</span>')}
           </div>
         </td>
         <td>
@@ -208,7 +227,7 @@ function initKeyboardSection(kbData) {
 
         // Highlight matching keyboard keys
         document.querySelectorAll('.kb-key').forEach(k => k.classList.remove('active-key'));
-        shortcut.keys.forEach(k => {
+        (shortcut.keyCodes || shortcut.keys).forEach(k => {
           const keyUpper = k.toUpperCase();
           const targetKeys = document.querySelectorAll(`.kb-key[data-key="${keyUpper}"], .kb-key[data-key="${k}"]`);
           targetKeys.forEach(tk => {
@@ -251,8 +270,32 @@ function initKeyboardSection(kbData) {
   });
 
   // Physical Keypress Listener
+  function normalizeKey(e) {
+    if (e.key === 'Escape') return 'ESC';
+    if (e.key === 'Control') return 'CTRL';
+    if (e.key === 'Alt') return 'ALT';
+    if (e.key === 'Shift') return 'SHIFT';
+    if (e.key === ' ' || e.code === 'Space') return 'SPACE';
+    if (e.key === 'Backspace') return 'BACKSPACE';
+    if (e.key === 'Enter') return 'ENTER';
+    if (e.key === 'Tab') return 'TAB';
+    if (e.key === 'Meta' || e.key === 'OS' || e.code === 'MetaLeft' || e.code === 'MetaRight') return 'SEARCH';
+    if (e.key === 'HangulMode' || e.code === 'Lang1') return 'HANYOUNG';
+    if (e.key === 'HanjaMode' || e.code === 'Lang2') return 'HANJA';
+    if (e.key === 'ArrowLeft') return 'ARROWLEFT';
+    if (e.key === 'ArrowRight') return 'ARROWRIGHT';
+    if (e.key === 'ArrowUp') return 'ARROWUP';
+    if (e.key === 'ArrowDown') return 'ARROWDOWN';
+    if (e.key === 'F1') return 'BACK';
+    if (e.key === 'F2') return 'FORWARD';
+    if (e.key === 'F3' || e.key === 'F5') return 'RELOAD';
+    if (e.key === 'F4' || e.key === 'F11') return 'FULLSCREEN';
+    if (e.key === 'F5') return 'OVERVIEW';
+    return e.key.toUpperCase();
+  }
+
   window.addEventListener('keydown', (e) => {
-    const key = e.key.toUpperCase();
+    const key = normalizeKey(e);
     const activeKeys = document.querySelectorAll(`.kb-key[data-key="${key}"], .kb-key[data-key="${e.code}"]`);
     if (activeKeys.length > 0) {
       playKeyClick();
@@ -266,7 +309,7 @@ function initKeyboardSection(kbData) {
   });
 
   window.addEventListener('keyup', (e) => {
-    const key = e.key.toUpperCase();
+    const key = normalizeKey(e);
     const activeKeys = document.querySelectorAll(`.kb-key[data-key="${key}"], .kb-key[data-key="${e.code}"]`);
     activeKeys.forEach(k => k.classList.remove('active-key'));
   });

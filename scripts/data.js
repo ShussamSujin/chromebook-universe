@@ -182,49 +182,52 @@ window.CHROMEBOOK_DATA = {
     }
   ],
 
-  // 5. 교사용 키보드 & 단축키 마스터
+  // 5. 교사용 키보드 & 단축키 마스터 (실제 크롬북 한국어 키보드 기준)
   keyboardGuide: {
     keyDetails: {
-      "ESCAPE": { name: "Esc (취소)", easyDesc: "열려있는 창이나 메뉴를 닫거나 작업을 취소합니다.", tip: "전체화면 영상에서 빠져나올 때 누르면 편해요!" },
-      "BROWSERBACK": { name: "← (뒤로가기)", easyDesc: "웹 서핑 중 방금 전 페이지로 즉시 돌아갑니다.", tip: "마우스로 작은 화살표 버튼을 찾을 필요가 없어요." },
-      "BROWSERFORWARD": { name: "→ (앞으로가기)", easyDesc: "뒤로 갔다가 다시 원래 보던 페이지로 이동합니다.", tip: "웹 브라우징이 훨씬 빨라집니다." },
-      "F5": { name: "↻ (새로고침)", easyDesc: "현재 웹페이지를 새로고침합니다.", tip: "일반 PC의 F5 키와 똑같아요." },
-      "F11": { name: "⛶ (전체화면)", easyDesc: "상단 주소창을 숨기고 화면을 꽉 채워 수업 자료에 집중시킵니다.", tip: "유튜브 영상이나 PPT를 학생들에게 크게 보여줄 때 써보세요." },
-      "F4": { name: "⊞ (창 전환 / 오버뷰)", easyDesc: "열려있는 모든 창을 한눈에 펼쳐서 보여줍니다.", tip: "💡 [Ctrl] 키와 함께 누르면 1초 만에 화면 캡처가 됩니다!" },
-      "BRIGHTNESSDOWN": { name: "🔅 (밝기 낮춤)", easyDesc: "화면 밝기를 어둡게 조절합니다.", tip: "배터리를 절약하고 싶을 때 유용해요." },
-      "BRIGHTNESSUP": { name: "🔆 (밝기 높임)", easyDesc: "화면 밝기를 선명하고 밝게 올립니다.", tip: "교실 조명이 밝을 때 화면을 잘 보이게 해줘요." },
-      "VOLUMEMUTE": { name: "🔇 (음소거)", easyDesc: "스피커 소리를 즉시 끕니다.", tip: "수업 중 갑작스러운 소리를 즉시 끌 때 유용해요." },
-      "VOLUMEDOWN": { name: "🔉 (소리 줄임)", easyDesc: "스피커 볼륨을 낮춥니다.", tip: "교실 상황에 맞게 음량을 조절하세요." },
-      "VOLUMEUP": { name: "🔊 (소리 키움)", easyDesc: "스피커 볼륨을 올립니다.", tip: "듣기 평가나 영상 시청 시 소리를 키우세요." },
-      "POWER": { name: "⏻ (전원)", easyDesc: "화면을 잠그거나 전원을 끕니다.", tip: "살짝 누르면 즉시 화면이 꺼지고 잠깁니다." },
-      "SEARCH": { name: "🔍 Everything 키 (런처)", easyDesc: "💡 윈도우 키 자리에 있는 만능 버튼! 앱 검색, 구글 검색, 계산기가 즉시 열립니다.", tip: "[Alt] 키와 함께 누르면 Caps Lock(대문자 고정)이 켜집니다!" },
-      "TAB": { name: "Tab", easyDesc: "다음 입력 칸으로 이동하거나 들여쓰기를 합니다.", tip: "나이스/설문지 입력 시 다음 칸으로 슝 이동해요." },
-      "ENTER": { name: "Enter (확인)", easyDesc: "줄을 바꾸거나 검색을 실행합니다.", tip: "명령어나 주소를 실행할 때 누릅니다." },
-      "SHIFT": { name: "Shift", easyDesc: "대문자나 윗줄 특수문자(!@#$)를 입력합니다.", tip: "여러 파일을 한꺼번에 선택할 때도 쓰여요." },
-      "CONTROL": { name: "Ctrl", easyDesc: "화면 캡처, 복사, 붙여넣기 등 마법 단축키의 핵심입니다.", tip: "Ctrl+C(복사), Ctrl+V(붙여넣기)의 필수 키!" },
-      "ALT": { name: "Alt", easyDesc: "창 분할(Alt+[) 및 대문자 고정(Alt+Search)의 조합 키입니다.", tip: "창을 양옆으로 나눌 때 꼭 쓰여요." },
-      " ": { name: "Space (스페이스바)", easyDesc: "글자 사이에 띄어쓰기를 하거나 웹페이지를 아래로 내립니다.", tip: "인터넷 기사를 읽을 때 누르면 아래로 부드럽게 내려갑니다." }
+      "ESC": { name: "esc (취소)", easyDesc: "열려있는 창, 팝업, 전체화면을 취소하거나 닫습니다.", tip: "동영상 전체화면을 빠져나올 때 누르면 편해요!" },
+      "BACK": { name: "← (이전페이지)", easyDesc: "웹 서핑 중 방금 전 페이지로 즉시 돌아갑니다.", tip: "마우스로 뒤로가기 버튼을 누를 필요가 없어요." },
+      "FORWARD": { name: "→ (이후페이지)", easyDesc: "뒤로 갔다가 다시 원래 보던 페이지로 이동합니다.", tip: "웹 브라우징이 훨씬 빨라집니다." },
+      "RELOAD": { name: "↻ (새로고침)", easyDesc: "현재 웹페이지를 새로고침합니다.", tip: "일반 PC의 F5 키와 똑같아요." },
+      "FULLSCREEN": { name: "⛶ (전체화면)", easyDesc: "상단 주소창을 숨기고 화면을 꽉 채워 수업 자료에 집중시킵니다.", tip: "유튜브 영상이나 PPT를 학생들에게 크게 보여줄 때 써보세요." },
+      "OVERVIEW": { name: "☐|| (사용중인 모든창표시 / 창 전환)", easyDesc: "열려있는 모든 창을 한눈에 펼쳐서 보여줍니다.", tip: "💡 [Ctrl] 키와 함께 누르면 1초 만에 화면 캡처(스크린샷)가 됩니다!" },
+      "BRIGHTNESS_DOWN": { name: "🔅 (화면밝기 낮춤)", easyDesc: "화면 밝기를 한 단계씩 어둡게 조절합니다.", tip: "배터리를 절약하고 싶을 때 유용해요." },
+      "BRIGHTNESS_UP": { name: "🔆 (화면밝기 높임)", easyDesc: "화면 밝기를 선명하고 밝게 올립니다.", tip: "교실 조명이 밝을 때 화면을 잘 보이게 해줘요." },
+      "MUTE": { name: "🔇 (음소거)", easyDesc: "스피커 소리를 즉시 끕니다.", tip: "수업 중 갑작스러운 소리를 즉시 끌 때 유용해요." },
+      "VOL_DOWN": { name: "🔉 (소리작게)", easyDesc: "스피커 볼륨을 낮춥니다.", tip: "교실 상황에 맞게 음량을 조절하세요." },
+      "VOL_UP": { name: "🔊 (소리크게)", easyDesc: "스피커 볼륨을 올립니다.", tip: "듣기 평가나 영상 시청 시 소리를 키우세요." },
+      "POWER": { name: "⏻ (기기사용 잠금 / 전원)", easyDesc: "화면을 잠그거나 전원을 끕니다.", tip: "살짝 누르면 즉시 화면이 꺼지고 잠깁니다." },
+      "SEARCH": { name: "🔘 검색 (Everything 키)", easyDesc: "💡 윈도우 키 자리에 있는 만능 버튼! 앱 검색, 구글 검색, 계산기가 즉시 열립니다.", tip: "[Alt] 키와 함께 누르면 Caps Lock(대문자 고정)이 켜집니다!" },
+      "TAB": { name: "tab", easyDesc: "다음 입력 칸으로 이동하거나 들여쓰기를 합니다.", tip: "나이스/설문지 입력 시 다음 칸으로 슝 이동해요." },
+      "ENTER": { name: "enter (확인)", easyDesc: "줄을 바꾸거나 검색을 실행합니다.", tip: "명령어나 주소를 실행할 때 누릅니다." },
+      "SHIFT": { name: "⬆ shift", easyDesc: "대문자나 윗줄 특수문자(!@#$)를 입력합니다.", tip: "여러 파일을 한꺼번에 선택할 때도 쓰여요." },
+      "CTRL": { name: "ctrl", easyDesc: "화면 캡처, 복사, 붙여넣기 등 마법 단축키의 핵심입니다.", tip: "ctrl+c(복사), ctrl+v(붙여넣기), ctrl+z(되돌리기)의 필수 키!" },
+      "ALT": { name: "alt", easyDesc: "창 분할(Alt+[) 및 대문자 고정(Alt+🔘검색)의 조합 키입니다.", tip: "창을 양옆으로 나눌 때 꼭 쓰여요." },
+      "SPACE": { name: "spacebar", easyDesc: "글자 사이에 띄어쓰기를 하거나 웹페이지를 아래로 내립니다.", tip: "Ctrl+Space를 누르면 한/영 전환이 됩니다." },
+      "HANYOUNG": { name: "한영 (한/영 전환)", easyDesc: "한글과 영문 입력을 전환합니다.", tip: "크롬북 하단 전용 한영 키 또는 [Ctrl + Space]로 전환 가능합니다." },
+      "HANJA": { name: "한자 (한자 변환)", easyDesc: "한글 글자를 한자 또는 특수기호로 변환합니다.", tip: "한자 표기가 필요한 교과 수업 시 유용해요." },
+      "BACKSPACE": { name: "back (백스페이스)", easyDesc: "글자를 지웁니다.", tip: "[Alt + Backspace]를 누르면 Del(Delete) 키로 동작합니다!" }
     },
     shortcuts: [
       {
         category: "📸 화면 캡처",
-        keys: ["CONTROL", "F4"],
-        keyCodes: ["CONTROL", "F4"],
+        keys: ["ctrl", "☐||"],
+        keyCodes: ["CTRL", "OVERVIEW"],
         action: "화면 전체 1초 만에 캡처 (스크린샷)",
         easyGuide: "찰칵! 현재 보이는 전체 화면을 1초 만에 깔끔한 이미지 파일로 저장합니다.",
         tip: "다운로드 폴더에 자동 저장되고 클립보드에도 복사되어 바로 붙여넣을 수 있어요."
       },
       {
         category: "📸 화면 캡처",
-        keys: ["CONTROL", "SHIFT", "F4"],
-        keyCodes: ["CONTROL", "SHIFT", "F4"],
-        action: "원하는 영역만 네모나게 캡처 & 수업 동영상 녹화",
+        keys: ["ctrl", "⬆shift", "☐||"],
+        keyCodes: ["CTRL", "SHIFT", "OVERVIEW"],
+        action: "원하는 부분만 네모나게 캡처 & 수업 동영상 녹화",
         easyGuide: "원하는 부분만 마우스로 드래그해서 캡처하거나, 마이크 음성을 포함해 수업 영상을 녹화합니다.",
         tip: "온라인 수업이나 학생용 과제 설명 영상을 만들 때 최고예요!"
       },
       {
         category: "🪟 창 분할",
-        keys: ["ALT", "["],
+        keys: ["alt", "["],
         keyCodes: ["ALT", "["],
         action: "현재 창을 화면 왼쪽에 50% 딱 맞춤 고정",
         easyGuide: "창을 화면 왼쪽 절반으로 착 붙여줍니다.",
@@ -232,7 +235,7 @@ window.CHROMEBOOK_DATA = {
       },
       {
         category: "🪟 창 분할",
-        keys: ["ALT", "]"],
+        keys: ["alt", "]"],
         keyCodes: ["ALT", "]"],
         action: "현재 창을 화면 오른쪽에 50% 딱 맞춤 고정",
         easyGuide: "창을 화면 오른쪽 절반으로 착 붙여줍니다.",
@@ -240,32 +243,64 @@ window.CHROMEBOOK_DATA = {
       },
       {
         category: "💡 대문자 고정",
-        keys: ["ALT", "SEARCH"],
+        keys: ["alt", "🔘 검색"],
         keyCodes: ["ALT", "SEARCH"],
         action: "Caps Lock (대문자 고정) 켜기 / 끄기",
-        easyGuide: "크롬북에 Caps Lock 키가 없어서 당황하셨죠? Alt와 돋보기 키를 같이 누르면 대문자 고정 ON/OFF!",
+        easyGuide: "크롬북에 Caps Lock 키가 없어서 당황하셨죠? Alt와 🔘 검색 키를 같이 누르면 대문자 고정 ON/OFF!",
         tip: "오른쪽 하단에 Caps Lock 켜짐 알림이 뜹니다."
       },
       {
+        category: "⌨️ 한/영 전환",
+        keys: ["ctrl", "space"],
+        keyCodes: ["CTRL", "SPACE"],
+        action: "한영 키 전환 (Ctrl + Space 또는 한영 키)",
+        easyGuide: "한글과 영문 입력을 손쉽게 전환합니다. 하단 전용 [한영] 키를 눌러도 전환됩니다.",
+        tip: "영문 타자 입력 중 빠르게 한글로 바꿀 때 유용해요."
+      },
+      {
+        category: "🗑️ 삭제 (Del)",
+        keys: ["alt", "backspace"],
+        keyCodes: ["ALT", "BACKSPACE"],
+        action: "Delete (커서 뒷글자 지우기)",
+        easyGuide: "크롬북 키보드에 Del 키가 없을 땐 Alt + Backspace를 누르면 커서 오른쪽 글자가 지워집니다.",
+        tip: "일반 PC의 Delete 키 역할을 완벽히 대신해요."
+      },
+      {
+        category: "🔖 북마크 바",
+        keys: ["ctrl", "⬆shift", "B"],
+        keyCodes: ["CTRL", "SHIFT", "B"],
+        action: "인터넷 북마크 바 보이기 / 숨기기 토글",
+        easyGuide: "수업에 자주 쓰는 사이트 즐겨찾기 바를 필요할 때만 띄우거나 숨겨서 화면을 넓게 씁니다.",
+        tip: "프로젝터 화면을 학생들에게 보여줄 때 주소창을 깔끔하게 정리하세요."
+      },
+      {
         category: "📋 다중 복사",
-        keys: ["SEARCH", "V"],
+        keys: ["🔘 검색", "V"],
         keyCodes: ["SEARCH", "V"],
         action: "클립보드 기록 보기 (최근 5개 복사 항목 선택)",
         easyGuide: "방금 복사했던 글과 사진 최근 5개가 다 기억되어 있어 원하는 것을 골라 붙여넣을 수 있습니다.",
         tip: "여러 문장이나 링크를 한 번에 복사해두고 번갈아가며 붙여넣을 때 엄청 편해요."
       },
       {
+        category: "⚡ 기본 편집",
+        keys: ["ctrl", "C / V / Z"],
+        keyCodes: ["CTRL", "C"],
+        action: "복사하기(C) / 붙여넣기(V) / 되돌리기(Z)",
+        easyGuide: "문서와 웹페이지에서 텍스트와 사진을 복사하고 붙여넣고, 실수했을 때 즉시 되돌립니다.",
+        tip: "디지털 교실에서 가장 많이 쓰이는 3대 기본 단축키입니다."
+      },
+      {
         category: "🌐 탭 되살리기",
-        keys: ["CONTROL", "SHIFT", "T"],
-        keyCodes: ["CONTROL", "SHIFT", "T"],
+        keys: ["ctrl", "⬆shift", "T"],
+        keyCodes: ["CTRL", "SHIFT", "T"],
         action: "실수로 닫아버린 마지막 인터넷 탭 마법처럼 다시 살리기",
         easyGuide: "앗! 실수로 중요한 수업 탭을 닫았을 때 누르면 방금 닫은 탭이 뿅 하고 다시 열립니다.",
         tip: "여러 번 누르면 닫혔던 탭들이 순서대로 다 다시 살아나요!"
-      },
+      }
       {
         category: "😊 이모지 입력",
-        keys: ["SEARCH", "SHIFT", " "],
-        keyCodes: ["SEARCH", "SHIFT", " "],
+        keys: ["🔘 검색", "⬆shift", "space"],
+        keyCodes: ["SEARCH", "SHIFT", "SPACE"],
         action: "귀여운 이모지(😊✨👍) 및 특수문자 팔레트 열기",
         easyGuide: "학생들에게 칭찬 스티커 이모티콘이나 특수기호를 마우스로 콕 집어 입력할 수 있는 창이 뜹니다.",
         tip: "구글 클래스룸 공지사항이나 피드백 남길 때 이모티콘을 쉽게 넣으세요."

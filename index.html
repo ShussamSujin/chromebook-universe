@@ -463,96 +463,125 @@
           </div>
 
           <div class="keyboard-showcase">
-            <!-- Virtual Chromebook Keyboard -->
+            <!-- Virtual Chromebook Keyboard (Authentic Layout) -->
             <div class="virtual-keyboard-preview">
-              <!-- Top Row -->
-              <div class="kb-row">
-                <div class="kb-key special" data-key="ESCAPE">Esc</div>
-                <div class="kb-key special" data-key="BROWSERBACK">←</div>
-                <div class="kb-key special" data-key="BROWSERFORWARD">→</div>
-                <div class="kb-key special" data-key="F5">↻</div>
-                <div class="kb-key special" data-key="F11">⛶</div>
-                <div class="kb-key special" data-key="F4">⊞</div>
-                <div class="kb-key special" data-key="BRIGHTNESSDOWN">🔅</div>
-                <div class="kb-key special" data-key="BRIGHTNESSUP">🔆</div>
-                <div class="kb-key special" data-key="VOLUMEMUTE">🔇</div>
-                <div class="kb-key special" data-key="VOLUMEDOWN">🔉</div>
-                <div class="kb-key special" data-key="VOLUMEUP">🔊</div>
-                <div class="kb-key special" data-key="POWER">⏻</div>
+              <!-- Top Row (ChromeOS Dedicated Function Keys) -->
+              <div class="kb-row kb-top-row">
+                <div class="kb-key special" data-key="ESC" title="esc (취소)">esc</div>
+                <div class="kb-key special group-yellow" data-key="BACK" title="이전페이지 (←)">←<span class="kb-sub-label">이전페이지</span></div>
+                <div class="kb-key special group-yellow" data-key="FORWARD" title="이후페이지 (→)">→<span class="kb-sub-label">이후페이지</span></div>
+                <div class="kb-key special group-yellow" data-key="RELOAD" title="새로고침 (↻)">↻<span class="kb-sub-label">새로고침</span></div>
+                <div class="kb-key special group-orange" data-key="FULLSCREEN" title="전체화면 (⛶)">⛶<span class="kb-sub-label">전체화면</span></div>
+                <div class="kb-key special group-orange group-capture" data-key="OVERVIEW" title="사용중인 모든창표시 (☐||) - Ctrl과 누르면 화면 캡처">
+                  ☐||
+                  <span class="kb-sub-label">모든창표시</span>
+                  <span class="kb-float-pill orange">ctrl + ☐|| 캡처</span>
+                </div>
+                <div class="kb-key special group-green" data-key="BRIGHTNESS_DOWN" title="화면밝기 낮춤 (🔅)">🔅<span class="kb-sub-label">밝기 낮춤</span></div>
+                <div class="kb-key special group-green" data-key="BRIGHTNESS_UP" title="화면밝기 높임 (🔆)">🔆<span class="kb-sub-label">밝기 높임</span></div>
+                <div class="kb-key special group-pink" data-key="MUTE" title="음소거 (🔇)">🔇<span class="kb-sub-label">음소거</span></div>
+                <div class="kb-key special group-pink" data-key="VOL_DOWN" title="소리작게 (🔉)">🔉<span class="kb-sub-label">소리작게</span></div>
+                <div class="kb-key special group-pink" data-key="VOL_UP" title="소리크게 (🔊)">🔊<span class="kb-sub-label">소리크게</span></div>
+                <div class="kb-key special group-cyan" data-key="POWER" title="기기사용 잠금 / 전원 (⏻)">⏻<span class="kb-sub-label">잠금</span></div>
               </div>
+
               <!-- Number Row -->
               <div class="kb-row">
-                <div class="kb-key" data-key="`">~</div>
-                <div class="kb-key" data-key="1">1</div>
-                <div class="kb-key" data-key="2">2</div>
-                <div class="kb-key" data-key="3">3</div>
-                <div class="kb-key" data-key="4">4</div>
-                <div class="kb-key" data-key="5">5</div>
-                <div class="kb-key" data-key="6">6</div>
-                <div class="kb-key" data-key="7">7</div>
-                <div class="kb-key" data-key="8">8</div>
-                <div class="kb-key" data-key="9">9</div>
-                <div class="kb-key" data-key="0">0</div>
-                <div class="kb-key" data-key="-">-</div>
-                <div class="kb-key" data-key="=">=</div>
-                <div class="kb-key wide-1" data-key="BACKSPACE">Backspace</div>
+                <div class="kb-key" data-key="`">~<br>`</div>
+                <div class="kb-key" data-key="1">!<br>1</div>
+                <div class="kb-key" data-key="2">@<br>2</div>
+                <div class="kb-key" data-key="3">#<br>3</div>
+                <div class="kb-key" data-key="4">$<br>4</div>
+                <div class="kb-key" data-key="5">%<br>5</div>
+                <div class="kb-key" data-key="6">^<br>6</div>
+                <div class="kb-key" data-key="7">&<br>7</div>
+                <div class="kb-key" data-key="8">*<br>8</div>
+                <div class="kb-key" data-key="9">(<br>9</div>
+                <div class="kb-key" data-key="0">)<br>0</div>
+                <div class="kb-key" data-key="-">_<br>-</div>
+                <div class="kb-key" data-key="=">+<br>=</div>
+                <div class="kb-key wide-1" data-key="BACKSPACE" title="백스페이스 (Alt와 누르면 Del)">back</div>
               </div>
+
               <!-- QWERTY Row -->
               <div class="kb-row">
-                <div class="kb-key wide-1" data-key="TAB">Tab</div>
-                <div class="kb-key" data-key="Q">Q</div>
-                <div class="kb-key" data-key="W">W</div>
-                <div class="kb-key" data-key="E">E</div>
-                <div class="kb-key" data-key="R">R</div>
-                <div class="kb-key" data-key="T">T</div>
-                <div class="kb-key" data-key="Y">Y</div>
-                <div class="kb-key" data-key="U">U</div>
-                <div class="kb-key" data-key="I">I</div>
-                <div class="kb-key" data-key="O">O</div>
-                <div class="kb-key" data-key="P">P</div>
-                <div class="kb-key" data-key="[">[</div>
-                <div class="kb-key" data-key="]">]</div>
-                <div class="kb-key" data-key="\">\</div>
+                <div class="kb-key wide-1" data-key="TAB">tab</div>
+                <div class="kb-key" data-key="Q">q</div>
+                <div class="kb-key" data-key="W">w</div>
+                <div class="kb-key" data-key="E">e</div>
+                <div class="kb-key" data-key="R">r</div>
+                <div class="kb-key" data-key="T">t</div>
+                <div class="kb-key" data-key="Y">y</div>
+                <div class="kb-key" data-key="U">u</div>
+                <div class="kb-key" data-key="I">i</div>
+                <div class="kb-key" data-key="O">o</div>
+                <div class="kb-key" data-key="P">p</div>
+                <div class="kb-key group-split" data-key="[" title="Alt와 누르면 화면 왼쪽 50% 분할">{<br>[<span class="kb-float-pill yellow">Alt+[,] 분할</span></div>
+                <div class="kb-key group-split" data-key="]" title="Alt와 누르면 화면 오른쪽 50% 분할">}<br>]</div>
+                <div class="kb-key" data-key="\">|<br>\</div>
               </div>
-              <!-- ASDF Row (Search Key) -->
+
+              <!-- ASDF Row (🔘 검색 / Launcher Key replaces Caps Lock) -->
               <div class="kb-row">
-                <div class="kb-key special wide-2" data-key="SEARCH" style="background:#1d4ed8; color:#fff" title="Everything 런처 버튼">🔍 Everything</div>
-                <div class="kb-key" data-key="A">A</div>
-                <div class="kb-key" data-key="S">S</div>
-                <div class="kb-key" data-key="D">D</div>
-                <div class="kb-key" data-key="F">F</div>
-                <div class="kb-key" data-key="G">G</div>
-                <div class="kb-key" data-key="H">H</div>
-                <div class="kb-key" data-key="J">J</div>
-                <div class="kb-key" data-key="K">K</div>
-                <div class="kb-key" data-key="L">L</div>
-                <div class="kb-key" data-key=";">;</div>
-                <div class="kb-key" data-key="'">'</div>
-                <div class="kb-key wide-2" data-key="ENTER">Enter</div>
+                <div class="kb-key special wide-2 group-search" data-key="SEARCH" title="Everything 런처 버튼 (Alt와 누르면 Caps Lock)">
+                  🔘 검색
+                  <span class="kb-float-pill purple">alt+🔘 Caps lock</span>
+                </div>
+                <div class="kb-key" data-key="A">a</div>
+                <div class="kb-key" data-key="S">s</div>
+                <div class="kb-key" data-key="D">d</div>
+                <div class="kb-key" data-key="F">f</div>
+                <div class="kb-key" data-key="G">g</div>
+                <div class="kb-key" data-key="H">h</div>
+                <div class="kb-key" data-key="J">j</div>
+                <div class="kb-key" data-key="K">k</div>
+                <div class="kb-key" data-key="L">l</div>
+                <div class="kb-key" data-key=";">:<br>;</div>
+                <div class="kb-key" data-key="'">"<br>'</div>
+                <div class="kb-key wide-2" data-key="ENTER">enter</div>
               </div>
-              <!-- ZXCV Row -->
+
+              <!-- ZXCV Row (C / V / Z Highlights) -->
               <div class="kb-row">
-                <div class="kb-key wide-2" data-key="SHIFT">Shift</div>
-                <div class="kb-key" data-key="Z">Z</div>
-                <div class="kb-key" data-key="X">X</div>
-                <div class="kb-key" data-key="C">C</div>
-                <div class="kb-key" data-key="V">V</div>
-                <div class="kb-key" data-key="B">B</div>
-                <div class="kb-key" data-key="N">N</div>
-                <div class="kb-key" data-key="M">M</div>
-                <div class="kb-key" data-key=",">,</div>
-                <div class="kb-key" data-key=".">.</div>
-                <div class="kb-key" data-key="/">/</div>
-                <div class="kb-key wide-2" data-key="SHIFT">Shift</div>
+                <div class="kb-key wide-2" data-key="SHIFT">⬆ shift</div>
+                <div class="kb-key group-edit" data-key="Z" title="ctrl+z 되돌리기">z</div>
+                <div class="kb-key" data-key="X">x</div>
+                <div class="kb-key group-edit" data-key="C" title="ctrl+c 복사하기">c</div>
+                <div class="kb-key group-edit" data-key="V" title="ctrl+v 붙여넣기">
+                  v
+                  <span class="kb-float-pill blue">ctrl+c/v/z</span>
+                </div>
+                <div class="kb-key" data-key="B">b</div>
+                <div class="kb-key" data-key="N">n</div>
+                <div class="kb-key" data-key="M">m</div>
+                <div class="kb-key" data-key=","><br>,</div>
+                <div class="kb-key" data-key=".">><br>.</div>
+                <div class="kb-key" data-key="/">?<br>/</div>
+                <div class="kb-key wide-2" data-key="SHIFT">shift</div>
               </div>
-              <!-- Bottom Row -->
+
+              <!-- Bottom Row (Korean Chromebook Layout: ctrl, alt, space, 한영, 한자, arrow keys) -->
               <div class="kb-row">
-                <div class="kb-key wide-1" data-key="CONTROL">Ctrl</div>
-                <div class="kb-key wide-1" data-key="ALT">Alt</div>
-                <div class="kb-key spacebar" data-key=" ">Space</div>
-                <div class="kb-key wide-1" data-key="ALT">Alt</div>
-                <div class="kb-key wide-1" data-key="CONTROL">Ctrl</div>
+                <div class="kb-key wide-1" data-key="CTRL">ctrl</div>
+                <div class="kb-key wide-1" data-key="ALT">alt</div>
+                <div class="kb-key spacebar" data-key="SPACE"></div>
+                <div class="kb-key group-hanyoung" data-key="HANYOUNG" title="한/영 전환 키">한영</div>
+                <div class="kb-key" data-key="HANJA" title="한자 변환 키">한자</div>
+                <div class="kb-key arrow-key" data-key="ARROWLEFT">◀</div>
+                <div class="kb-arrow-stack">
+                  <div class="kb-key arrow-sub" data-key="ARROWUP">▲</div>
+                  <div class="kb-key arrow-sub" data-key="ARROWDOWN">▼</div>
+                </div>
+                <div class="kb-key arrow-key" data-key="ARROWRIGHT">▶</div>
               </div>
+            </div>
+
+            <!-- Quick Shortcut Pills Bar matching image -->
+            <div class="kb-quick-pills-bar">
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SHIFT', 'B'])">Ctrl+Shift+B 북마크보이기</span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SPACE'])">Ctrl+Space 한영키전환</span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'SEARCH'])">alt+🔘 Caps lock</span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'BACKSPACE'])">alt+backspace Del키</span>
             </div>
 
             <!-- Live Key Inspector Box -->
