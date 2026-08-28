@@ -167,28 +167,136 @@ window.CHROMEBOOK_DATA = {
 
   // 4. Keyboard & Shortcuts
   keyboardGuide: {
-    specialKeys: [
-      { key: "Everything Button (런처/검색)", desc: "기존 윈도우 키나 Caps Lock 자리에 위치. 누르면 즉시 앱 검색, 구글 검색, 파일 검색, 계산기 기능이 열립니다." },
-      { key: "상단 탑 로우 (Top-Row)", desc: "F1~F12 대신 직관적인 아이콘으로 구성: 뒤로(←), 새로고침(↻), 전체화면(⛶), 창 전환(⊞), 화면 캡처, 밝기/음량 조절." },
-      { key: "Caps Lock 활성화 방법", desc: "크롬북에는 기본 Caps Lock 키가 없지만, [Alt] + [Search/Launcher] 키를 누르면 손쉽게 켜고 끌 수 있습니다." }
-    ],
+    keyDetails: {
+      "ESCAPE": { name: "Esc (취소)", easyDesc: "열려있는 창, 메뉴, 팝업을 즉시 닫거나 작업을 취소합니다.", tip: "동영상 전체화면을 빠져나올 때도 누르면 편리해요!" },
+      "BROWSERBACK": { name: "← (뒤로가기)", easyDesc: "웹 서핑 중 방금 전 페이지로 즉시 돌아갑니다.", tip: "마우스로 뒤로가기 버튼을 누를 필요가 없어요!" },
+      "BROWSERFORWARD": { name: "→ (앞으로가기)", easyDesc: "뒤로 돌아갔다가 다시 원래 보던 페이지로 이동합니다.", tip: "웹 브라우징 속도가 2배 빨라져요." },
+      "F5": { name: "↻ (새로고침)", easyDesc: "현재 보고 있는 웹페이지를 새로고침합니다.", tip: "일반 PC의 F5 키와 똑같은 역할을 해요." },
+      "F11": { name: "⛶ (전체화면)", easyDesc: "화면 상단 주소창을 숨기고 화면을 꽉 채워 보여줍니다.", tip: "유튜브 영상이나 문서를 집중해서 읽을 때 눌러보세요." },
+      "F4": { name: "⊞ (작업 전환 / 오버뷰)", easyDesc: "내가 띄워둔 모든 창을 한눈에 펼쳐서 보여줍니다.", tip: "💡 [Ctrl] 키와 함께 누르면 1초 만에 화면 캡처가 됩니다!" },
+      "BRIGHTNESSDOWN": { name: "🔅 (밝기 낮춤)", easyDesc: "화면 밝기를 한 단계씩 어둡게 조절합니다.", tip: "눈이 부시거나 배터리를 아낄 때 사용하세요." },
+      "BRIGHTNESSUP": { name: "🔆 (밝기 높임)", easyDesc: "화면 밝기를 한 단계씩 밝고 선명하게 올립니다.", tip: "야외나 밝은 곳에서 사용하세요." },
+      "VOLUMEMUTE": { name: "🔇 (음소거)", easyDesc: "스피커 소리를 즉시 끕니다.", tip: "조용한 장소에서 빠르게 소리를 줄일 때 유용해요." },
+      "VOLUMEDOWN": { name: "🔉 (소리 줄임)", easyDesc: "스피커 볼륨을 부드럽게 낮춥니다.", tip: "이어폰이나 내장 스피커 음량을 맞출 때 써요." },
+      "VOLUMEUP": { name: "🔊 (소리 키움)", easyDesc: "스피커 볼륨을 한 단계씩 올립니다.", tip: "동영상 강의나 음악을 크게 들을 때 써요." },
+      "POWER": { name: "⏻ (전원)", easyDesc: "크롬북 전원을 켜거나 화면 잠금/종료 메뉴를 엽니다.", tip: "살짝 누르면 화면 잠금, 길게 누르면 전원 메뉴가 떠요." },
+      "SEARCH": { name: "🔍 Everything 키 (런처)", easyDesc: "💡 크롬북의 핵심 만능 버튼! 누르면 스마트폰처럼 앱 검색, 구글 검색, 파일 검색, 계산기가 즉시 열립니다.", tip: "[Alt] 키와 함께 누르면 Caps Lock(대문자 고정)이 켜집니다!" },
+      "TAB": { name: "Tab", easyDesc: "입력 칸을 다음으로 이동하거나 글자 들여쓰기를 합니다.", tip: "웹 폼 작성 시 다음 빈칸으로 슝 이동해요." },
+      "ENTER": { name: "Enter (확인)", easyDesc: "입력한 내용을 실행하거나 줄을 바꿉니다.", tip: "검색어나 명령어를 실행할 때 누릅니다." },
+      "SHIFT": { name: "Shift", easyDesc: "대문자나 키 윗줄의 특수기호(!@#$)를 입력할 때 누릅니다.", tip: "글자를 선택할 때도 유용하게 쓰여요." },
+      "CONTROL": { name: "Ctrl", easyDesc: "다양한 마법 단축키(복사, 붙여넣기, 캡처 등)의 기본 조합 키입니다.", tip: "Ctrl+C(복사), Ctrl+V(붙여넣기)의 주인공!" },
+      "ALT": { name: "Alt", easyDesc: "화면 분할 및 특수 기능 단축키의 조합 키입니다.", tip: "Alt + [ 를 누르면 창이 왼쪽으로 50% 착 붙어요!" },
+      " ": { name: "Space (스페이스바)", easyDesc: "글자 사이에 빈칸을 띄우거나 웹페이지를 아래로 한 화면씩 내립니다.", tip: "웹서핑 중 스페이스바를 누르면 아래로 슝 내려가요." }
+    },
     shortcuts: [
-      { category: "필수/기본", keys: ["Search", "또는", "런처 키"], action: "앱 런처 열기 및 통합 검색", highlight: true },
-      { category: "필수/기본", keys: ["Alt", "+", "Search"], action: "Caps Lock 켜기 / 끄기 토글", highlight: true },
-      { category: "필수/기본", keys: ["Ctrl", "+", "창 전환(F5위치)"], action: "화면 전체 캡처 (스크린샷)", highlight: true },
-      { category: "필수/기본", keys: ["Ctrl", "+", "Shift", "+", "창 전환"], action: "화면 부분 캡처 및 화면 녹화 도구 열기", highlight: true },
-      { category: "창/데스크 관리", keys: ["Alt", "+", "["], action: "현재 창을 화면 왼쪽에 50% 분할 고정", highlight: false },
-      { category: "창/데스크 관리", keys: ["Alt", "+", "]"], action: "현재 창을 화면 오른쪽에 50% 분할 고정", highlight: false },
-      { category: "창/데스크 관리", keys: ["Search", "+", "["], action: "가상 데스크 왼쪽으로 전환", highlight: false },
-      { category: "창/데스크 관리", keys: ["Search", "+", "]"], action: "가상 데스크 오른쪽으로 전환", highlight: false },
-      { category: "창/데스크 관리", keys: ["Shift", "+", "Search", "+", "+"], action: "새로운 가상 데스크 추가 생성", highlight: false },
-      { category: "시스템/도구", keys: ["Ctrl", "+", "Alt", "+", "?"], action: "크롬북 단축키 안내 맵 전체 보기 치트시트", highlight: true },
-      { category: "시스템/도구", keys: ["Search", "+", "L"], action: "화면 즉시 잠금 (Lock Screen)", highlight: false },
-      { category: "시스템/도구", keys: ["Search", "+", "Shift", "+", "Space"], action: "이모지 & 특수문자 & GIF 선택 팔레트 열기", highlight: true },
-      { category: "시스템/도구", keys: ["Search", "+", "V"], action: "클립보드 기록 보기 (최근 5개 복사 항목 선택 붙여넣기)", highlight: true },
-      { category: "브라우저/탭", keys: ["Ctrl", "+", "T"], action: "새 브라우저 탭 열기", highlight: false },
-      { category: "브라우저/탭", keys: ["Ctrl", "+", "Shift", "+", "T"], action: "실수로 닫은 마지막 탭 다시 열기", highlight: false },
-      { category: "브라우저/탭", keys: ["Ctrl", "+", "W"], action: "현재 탭 닫기", highlight: false }
+      {
+        category: "💡 필수 기초",
+        keys: ["SEARCH"],
+        keyCodes: ["SEARCH"],
+        action: "앱 런처 열기 & 모든 파일/웹 통합 검색",
+        easyGuide: "스마트폰 홈 버튼처럼 어디서든 누르면 앱과 파일, 계산기가 바로 뜹니다.",
+        tip: "Caps Lock 자리의 돋보기 키를 톡 누르면 끝!",
+        highlight: true
+      },
+      {
+        category: "💡 필수 기초",
+        keys: ["ALT", "SEARCH"],
+        keyCodes: ["ALT", "SEARCH"],
+        action: "Caps Lock (대문자 고정) 켜기 / 끄기 토글",
+        easyGuide: "크롬북에 Caps Lock 키가 없어서 당황하셨나요? Alt와 돋보기 키를 같이 누르면 대문자 고정 ON/OFF!",
+        tip: "화면 우측 하단에 Caps Lock 켜짐 알림이 뜹니다.",
+        highlight: true
+      },
+      {
+        category: "📸 화면 캡처",
+        keys: ["CONTROL", "F4"],
+        keyCodes: ["CONTROL", "F4"],
+        action: "화면 전체 1초 만에 캡처 (스크린샷)",
+        easyGuide: "찰칵! 현재 보이는 전체 화면을 순식간에 이미지로 저장합니다.",
+        tip: "다운로드 폴더에 자동 저장되고 클립보드에도 복사돼요.",
+        highlight: true
+      },
+      {
+        category: "📸 화면 캡처",
+        keys: ["CONTROL", "SHIFT", "F4"],
+        keyCodes: ["CONTROL", "SHIFT", "F4"],
+        action: "원하는 부분만 잘라 캡처 & 화면 동영상 녹화",
+        easyGuide: "원하는 크기만큼 네모나게 마우스로 드래그해서 캡처하거나 수업 영상을 동영상으로 녹화합니다.",
+        tip: "녹화 시 내 마이크 목소리도 함께 녹음할 수 있어요!",
+        highlight: true
+      },
+      {
+        category: "🪟 창 분할 & 멀티태스킹",
+        keys: ["ALT", "["],
+        keyCodes: ["ALT", "["],
+        action: "현재 창을 화면 왼쪽에 50% 딱 맞춤 고정",
+        easyGuide: "창을 화면 왼쪽 절반으로 착 붙여줍니다.",
+        tip: "왼쪽엔 강의 영상, 오른쪽엔 문서 열어둘 때 최고의 꿀팁!",
+        highlight: true
+      },
+      {
+        category: "🪟 창 분할 & 멀티태스킹",
+        keys: ["ALT", "]"],
+        keyCodes: ["ALT", "]"],
+        action: "현재 창을 화면 오른쪽에 50% 딱 맞춤 고정",
+        easyGuide: "창을 화면 오른쪽 절반으로 착 붙여줍니다.",
+        tip: "Alt+[ 와 Alt+] 를 쓰면 마우스로 창 크기 조절할 필요가 없어요.",
+        highlight: true
+      },
+      {
+        category: "📋 생산성 & 도구",
+        keys: ["SEARCH", "V"],
+        keyCodes: ["SEARCH", "V"],
+        action: "클립보드 기록 보기 (최근 5개 복사 항목 선택)",
+        easyGuide: "방금 복사했던 글과 사진 최근 5개가 다 기억되어 있어요! 원하는 것을 골라서 붙여넣으세요.",
+        tip: "여러 문장을 한꺼번에 복사해두고 차례로 붙여넣을 때 엄청 편해요.",
+        highlight: true
+      },
+      {
+        category: "📋 생산성 & 도구",
+        keys: ["SEARCH", "SHIFT", " "],
+        keyCodes: ["SEARCH", "SHIFT", " "],
+        action: "귀여운 이모지(😊✨) 및 특수문자 팔레트 열기",
+        easyGuide: "예쁜 이모티콘, 특수문자, GIF 애니메이션을 마우스로 콕 집어 입력할 수 있는 창이 뜹니다.",
+        tip: "메신저나 문서 작성할 때 이모티콘을 쉽게 넣으세요.",
+        highlight: false
+      },
+      {
+        category: "🔒 보안 & 관리",
+        keys: ["SEARCH", "L"],
+        keyCodes: ["SEARCH", "L"],
+        action: "자리를 비울 때 1초 만에 화면 잠그기",
+        easyGuide: "카페나 교실에서 잠시 자리를 비울 때 누르면 즉시 잠금 화면으로 바뀝니다.",
+        tip: "내 개인정보와 계정을 안전하게 보호하세요.",
+        highlight: false
+      },
+      {
+        category: "🌐 웹 브라우저",
+        keys: ["CONTROL", "SHIFT", "T"],
+        keyCodes: ["CONTROL", "SHIFT", "T"],
+        action: "실수로 닫은 마지막 웹 탭을 마법처럼 다시 열기",
+        easyGuide: "앗! 실수로 중요한 인터넷 창을 닫았을 때 누르면 바로 방금 닫은 탭이 뿅 하고 살아납니다.",
+        tip: "여러 번 누르면 닫혔던 탭들이 순서대로 다 다시 열려요!",
+        highlight: true
+      },
+      {
+        category: "🌐 웹 브라우저",
+        keys: ["CONTROL", "T"],
+        keyCodes: ["CONTROL", "T"],
+        action: "새 인터넷 탭 열기",
+        easyGuide: "새로운 웹페이지를 열어 검색하고 싶을 때 누릅니다.",
+        tip: "인터넷 창 상단의 '+' 버튼을 누르는 것보다 훨씬 빨라요.",
+        highlight: false
+      },
+      {
+        category: "🌐 웹 브라우저",
+        keys: ["CONTROL", "W"],
+        keyCodes: ["CONTROL", "W"],
+        action: "현재 보고 있는 인터넷 탭 닫기",
+        easyGuide: "다 본 인터넷 창을 깔끔하게 닫습니다.",
+        tip: "마우스로 작은 'X' 버튼을 찾을 필요 없이 한 번에 닫혀요.",
+        highlight: false
+      }
     ]
   },
 

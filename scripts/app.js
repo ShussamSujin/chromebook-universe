@@ -134,27 +134,101 @@ function renderLineups(lineups) {
 function initKeyboardSection(kbData) {
   const tableBody = document.getElementById('shortcutsTableBody');
   const searchInput = document.getElementById('shortcutSearchInput');
+  const inspectorName = document.getElementById('kbInspectorKeyName');
+  const inspectorDesc = document.getElementById('kbInspectorDesc');
+  const inspectorTip = document.getElementById('kbInspectorTip');
+  const soundToggleBtn = document.getElementById('kbSoundToggleBtn');
 
+  let soundEnabled = true;
+
+  // Web Audio API Soft Keyboard Click Synthesizer
+  function playKeyClick() {
+    if (!soundEnabled) return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const audioCtx = new AudioContext();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.04);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.04);
+    } catch (e) {}
+  }
+
+  soundToggleBtn?.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.classList.toggle('active', soundEnabled);
+    soundToggleBtn.innerHTML = soundEnabled 
+      ? `<i data-lucide="volume-2" style="width:16px;height:16px"></i><span>타건음 ON</span>`
+      : `<i data-lucide="volume-x" style="width:16px;height:16px"></i><span>타건음 OFF</span>`;
+    if (window.lucide) window.lucide.createIcons();
+  });
+
+  // Update Inspector Card
+  function updateInspector(title, desc, tip) {
+    if (inspectorName) inspectorName.innerHTML = `<i data-lucide="sparkles" style="width:16px;height:16px"></i><span>${title}</span>`;
+    if (inspectorDesc) inspectorDesc.textContent = desc;
+    if (inspectorTip) inspectorTip.textContent = tip ? `⭐ 꿀팁: ${tip}` : '';
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  // Render Shortcuts Table with Interactive Row Click
   function renderShortcuts(filter = '') {
     if (!tableBody) return;
     const lower = filter.toLowerCase();
     const filtered = kbData.shortcuts.filter(s => 
       s.action.toLowerCase().includes(lower) || 
       s.category.toLowerCase().includes(lower) ||
+      (s.easyGuide && s.easyGuide.toLowerCase().includes(lower)) ||
       s.keys.some(k => k.toLowerCase().includes(lower))
     );
 
-    tableBody.innerHTML = filtered.map(s => `
-      <tr>
+    tableBody.innerHTML = filtered.map((s, idx) => `
+      <tr class="shortcut-row" data-idx="${idx}">
         <td><span class="section-badge" style="font-size:0.75rem">${s.category}</span></td>
         <td>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px">
-            ${s.keys.map(k => k === '+' || k === '또는' ? `<span style="color:var(--text-muted); font-size:0.8rem">${k}</span>` : `<span class="key-badge">${k}</span>`).join('')}
+            ${s.keys.map(k => `<span class="key-badge">${k === 'SEARCH' ? '🔍 Everything' : k}</span>`).join('<span style="color:var(--text-muted); font-size:0.8rem">+</span>')}
           </div>
         </td>
-        <td style="font-weight: 500">${s.action}</td>
+        <td>
+          <div style="font-weight: 700; color:var(--text-primary); margin-bottom:2px">${s.action}</div>
+          <div style="font-size: 0.85rem; color:var(--text-secondary)">${s.easyGuide || ''}</div>
+        </td>
       </tr>
     `).join('');
+
+    // Attach click & hover events to shortcut rows
+    tableBody.querySelectorAll('.shortcut-row').forEach((row, index) => {
+      const shortcut = filtered[index];
+      if (!shortcut) return;
+
+      const highlightShortcut = () => {
+        playKeyClick();
+        updateInspector(`단축키: ${shortcut.action}`, shortcut.easyGuide, shortcut.tip);
+
+        // Highlight matching keyboard keys
+        document.querySelectorAll('.kb-key').forEach(k => k.classList.remove('active-key'));
+        shortcut.keys.forEach(k => {
+          const keyUpper = k.toUpperCase();
+          const targetKeys = document.querySelectorAll(`.kb-key[data-key="${keyUpper}"], .kb-key[data-key="${k}"]`);
+          targetKeys.forEach(tk => {
+            tk.classList.add('active-key');
+            setTimeout(() => tk.classList.remove('active-key'), 1200);
+          });
+        });
+      };
+
+      row.addEventListener('click', highlightShortcut);
+      row.addEventListener('mouseenter', highlightShortcut);
+    });
   }
 
   searchInput?.addEventListener('input', (e) => {
@@ -163,11 +237,40 @@ function initKeyboardSection(kbData) {
 
   renderShortcuts();
 
-  // Physical Keypress Listener to light up on-screen keyboard
+  // Virtual Keyboard Keys Click & Hover
+  document.querySelectorAll('.kb-key').forEach(keyEl => {
+    const keyVal = keyEl.getAttribute('data-key');
+    const detail = kbData.keyDetails[keyVal] || { 
+      name: `키 [${keyVal}]`, 
+      easyDesc: `키보드의 [${keyVal}] 키입니다.`, 
+      tip: `단축키와 조합하여 다양하게 활용할 수 있습니다.` 
+    };
+
+    keyEl.addEventListener('click', () => {
+      playKeyClick();
+      keyEl.classList.add('active-key');
+      setTimeout(() => keyEl.classList.remove('active-key'), 300);
+      updateInspector(detail.name, detail.easyDesc, detail.tip);
+    });
+
+    keyEl.addEventListener('mouseenter', () => {
+      updateInspector(detail.name, detail.easyDesc, detail.tip);
+    });
+  });
+
+  // Physical Keypress Listener
   window.addEventListener('keydown', (e) => {
     const key = e.key.toUpperCase();
     const activeKeys = document.querySelectorAll(`.kb-key[data-key="${key}"], .kb-key[data-key="${e.code}"]`);
-    activeKeys.forEach(k => k.classList.add('active-key'));
+    if (activeKeys.length > 0) {
+      playKeyClick();
+      activeKeys.forEach(k => k.classList.add('active-key'));
+      const keyVal = activeKeys[0].getAttribute('data-key');
+      const detail = kbData.keyDetails[keyVal];
+      if (detail) {
+        updateInspector(detail.name, detail.easyDesc, detail.tip);
+      }
+    }
   });
 
   window.addEventListener('keyup', (e) => {

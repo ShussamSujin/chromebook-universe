@@ -929,10 +929,10 @@ body {
 }
 
 .kb-key:active, .kb-key.active-key {
-  background: var(--g-blue);
-  box-shadow: 0 0 0 #0f172a;
-  transform: translateY(3px);
-  color: #fff;
+  background: var(--g-blue) !important;
+  box-shadow: 0 0 0 #0f172a !important;
+  transform: translateY(4px) !important;
+  color: #ffffff !important;
 }
 
 .kb-key.special {
@@ -944,6 +944,105 @@ body {
 .kb-key.wide-1 { min-width: 70px; }
 .kb-key.wide-2 { min-width: 90px; }
 .kb-key.spacebar { min-width: 260px; }
+
+/* ==========================================================================
+   Interactive Key Inspector Box
+   ========================================================================== */
+.kb-inspector-card {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-glass-hover);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+[data-theme="light"] .kb-inspector-card {
+  background: #f1f5f9;
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.08);
+}
+
+.kb-inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kb-inspector-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius-pill);
+  color: var(--g-blue-light);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+[data-theme="light"] .kb-inspector-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.kb-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.kb-sound-toggle.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--g-green);
+}
+
+.kb-inspector-desc {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.kb-inspector-tip {
+  font-size: 0.875rem;
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+[data-theme="light"] .kb-inspector-tip {
+  color: #d97706;
+}
+
+.shortcut-row {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.shortcut-row:hover td {
+  background: var(--bg-surface-elevated) !important;
+}
+
+[data-theme="light"] .shortcut-row:hover td {
+  background: #f1f5f9 !important;
+}
 
 .shortcut-search-box {
   display: flex;

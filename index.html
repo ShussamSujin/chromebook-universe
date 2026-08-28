@@ -674,13 +674,31 @@
                 <div class="kb-key wide-1" data-key="ALT">Alt</div>
                 <div class="kb-key spacebar" data-key=" ">Space</div>
                 <div class="kb-key wide-1" data-key="ALT">Alt</div>
-                <div class="kb-key wide-1" data-key="CONTROL">Ctrl</div>
+            </div>
+
+            <!-- Interactive Key & Shortcut Live Inspector Box -->
+            <div class="kb-inspector-card" id="kbInspectorCard">
+              <div class="kb-inspector-header">
+                <div class="kb-inspector-badge" id="kbInspectorKeyName">
+                  <i data-lucide="sparkles" style="width:16px;height:16px"></i>
+                  <span>💡 키를 누르거나 아래 단축키를 클릭해보세요!</span>
+                </div>
+                <button class="kb-sound-toggle active" id="kbSoundToggleBtn" title="타건 효과음 켜기/끄기">
+                  <i data-lucide="volume-2" style="width:16px;height:16px"></i>
+                  <span>타건음 ON</span>
+                </button>
+              </div>
+              <div class="kb-inspector-desc" id="kbInspectorDesc">
+                마우스로 가상 키보드를 콕콕 눌러보거나 실제 키보드로 타이핑해보세요. 아래 단축키 표를 클릭하면 키보드가 자동으로 움직이며 알기 쉬운 설명을 보여줍니다!
+              </div>
+              <div class="kb-inspector-tip" id="kbInspectorTip">
+                ⭐ 초보자 팁: [Everything 키]를 누르면 스마트폰처럼 앱 검색창이 즉시 열려요!
               </div>
             </div>
 
             <!-- Shortcuts Search & Table -->
             <div class="shortcut-search-box">
-              <input type="text" id="shortcutSearchInput" class="search-input" placeholder="원하는 단축키 검색 (예: 캡처, 복사, Caps Lock, 분할, 창)...">
+              <input type="text" id="shortcutSearchInput" class="search-input" placeholder="원하는 기능 검색 (예: 캡처, 복사, Caps Lock, 분할, 창)...">
             </div>
 
             <div style="overflow-x: auto">
