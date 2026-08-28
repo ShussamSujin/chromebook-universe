@@ -1189,7 +1189,9 @@ body {
    Certification Card & Quiz
    ========================================================================== */
 .cert-card {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 2px solid var(--border-glass-hover);
   border-radius: var(--radius-xl);
   padding: 3rem;
@@ -1197,6 +1199,13 @@ body {
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .cert-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95));
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 }
 
 .cert-border-glow {
@@ -1206,6 +1215,114 @@ body {
   width: 100%;
   height: 4px;
   background: linear-gradient(90deg, #4285F4, #34A853, #FBBC05, #EA4335);
+}
+
+/* ==========================================================================
+   Light Mode Comprehensive Polish & High-Contrast
+   ========================================================================== */
+[data-theme="light"] .hero-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .hero-subtitle {
+  color: #475569;
+}
+
+[data-theme="light"] .pillar-card,
+[data-theme="light"] .lineup-card,
+[data-theme="light"] .eco-content-card,
+[data-theme="light"] .quiz-wrapper,
+[data-theme="light"] .myth-accordion-item,
+[data-theme="light"] .keyboard-showcase {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .quiz-opt-btn {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .quiz-opt-btn:hover {
+  background: #ffffff;
+  border-color: var(--g-blue);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="light"] .quiz-opt-btn.selected {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: var(--g-blue);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .virtual-keyboard-preview {
+  background: #e2e8f0;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .kb-key {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 3px 0 #cbd5e1;
+}
+
+[data-theme="light"] .kb-key:hover {
+  background: #f1f5f9;
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+[data-theme="light"] .kb-key.special {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+[data-theme="light"] .kb-key.active-key {
+  background: var(--g-blue);
+  color: #ffffff;
+  box-shadow: 0 0 0 #cbd5e1;
+}
+
+[data-theme="light"] .key-badge {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+[data-theme="light"] .shortcuts-table tr:hover td {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .myth-header {
+  color: #0f172a;
+}
+
+[data-theme="light"] .myth-body {
+  color: #334155;
+}
+
+[data-theme="light"] .myth-accordion-item.open {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .eco-app-item {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .eco-app-item:hover {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="light"] .eco-app-desc {
+  color: #475569;
 }
 
 /* ==========================================================================
