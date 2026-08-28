@@ -463,7 +463,7 @@
           </div>
 
           <div class="keyboard-showcase">
-            <!-- Virtual Chromebook Keyboard (Authentic Layout) -->
+            <!-- Virtual Chromebook Keyboard (Authentic Clean Layout) -->
             <div class="virtual-keyboard-preview">
               <!-- Top Row (ChromeOS Dedicated Function Keys) -->
               <div class="kb-row kb-top-row">
@@ -472,10 +472,9 @@
                 <div class="kb-key special group-yellow" data-key="FORWARD" title="이후페이지 (→)">→<span class="kb-sub-label">이후페이지</span></div>
                 <div class="kb-key special group-yellow" data-key="RELOAD" title="새로고침 (↻)">↻<span class="kb-sub-label">새로고침</span></div>
                 <div class="kb-key special group-orange" data-key="FULLSCREEN" title="전체화면 (⛶)">⛶<span class="kb-sub-label">전체화면</span></div>
-                <div class="kb-key special group-orange group-capture" data-key="OVERVIEW" title="사용중인 모든창표시 (☐||) - Ctrl과 누르면 화면 캡처">
+                <div class="kb-key special group-orange" data-key="OVERVIEW" title="사용중인 모든창표시 (☐||) - Ctrl과 누르면 전체 캡처, Ctrl+Shift와 누르면 부분 캡처">
                   ☐||
                   <span class="kb-sub-label">모든창표시</span>
-                  <span class="kb-float-pill orange">ctrl + ☐|| 캡처</span>
                 </div>
                 <div class="kb-key special group-green" data-key="BRIGHTNESS_DOWN" title="화면밝기 낮춤 (🔅)">🔅<span class="kb-sub-label">밝기 낮춤</span></div>
                 <div class="kb-key special group-green" data-key="BRIGHTNESS_UP" title="화면밝기 높임 (🔆)">🔆<span class="kb-sub-label">밝기 높임</span></div>
@@ -516,16 +515,15 @@
                 <div class="kb-key" data-key="I">i</div>
                 <div class="kb-key" data-key="O">o</div>
                 <div class="kb-key" data-key="P">p</div>
-                <div class="kb-key group-split" data-key="[" title="Alt와 누르면 화면 왼쪽 50% 분할">{<br>[<span class="kb-float-pill yellow">Alt+[,] 분할</span></div>
+                <div class="kb-key group-split" data-key="[" title="Alt와 누르면 화면 왼쪽 50% 분할">{<br>[</div>
                 <div class="kb-key group-split" data-key="]" title="Alt와 누르면 화면 오른쪽 50% 분할">}<br>]</div>
                 <div class="kb-key" data-key="\">|<br>\</div>
               </div>
 
               <!-- ASDF Row (🔘 검색 / Launcher Key replaces Caps Lock) -->
               <div class="kb-row">
-                <div class="kb-key special wide-2 group-search" data-key="SEARCH" title="Everything 런처 버튼 (Alt와 누르면 Caps Lock)">
+                <div class="kb-key special wide-2 group-search" data-key="SEARCH" title="🔘 검색 / Everything 버튼 (Alt와 누르면 Caps Lock)">
                   🔘 검색
-                  <span class="kb-float-pill purple">alt+🔘 Caps lock</span>
                 </div>
                 <div class="kb-key" data-key="A">a</div>
                 <div class="kb-key" data-key="S">s</div>
@@ -547,10 +545,7 @@
                 <div class="kb-key group-edit" data-key="Z" title="ctrl+z 되돌리기">z</div>
                 <div class="kb-key" data-key="X">x</div>
                 <div class="kb-key group-edit" data-key="C" title="ctrl+c 복사하기">c</div>
-                <div class="kb-key group-edit" data-key="V" title="ctrl+v 붙여넣기">
-                  v
-                  <span class="kb-float-pill blue">ctrl+c/v/z</span>
-                </div>
+                <div class="kb-key group-edit" data-key="V" title="ctrl+v 붙여넣기">v</div>
                 <div class="kb-key" data-key="B">b</div>
                 <div class="kb-key" data-key="N">n</div>
                 <div class="kb-key" data-key="M">m</div>
@@ -576,12 +571,32 @@
               </div>
             </div>
 
-            <!-- Quick Shortcut Pills Bar matching image -->
+            <!-- Quick Shortcut Pills Bar (Clean, Uncluttered, Comprehensive) -->
             <div class="kb-quick-pills-bar">
-              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SHIFT', 'B'])">Ctrl+Shift+B 북마크보이기</span>
-              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SPACE'])">Ctrl+Space 한영키전환</span>
-              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'SEARCH'])">alt+🔘 Caps lock</span>
-              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'BACKSPACE'])">alt+backspace Del키</span>
+              <span class="quick-pill highlight-pill" onclick="window.highlightKeyCombo(['CTRL', 'OVERVIEW'])">
+                📸 전체 화면 캡처 : <b>ctrl + ☐||</b>
+              </span>
+              <span class="quick-pill highlight-pill" onclick="window.highlightKeyCombo(['CTRL', 'SHIFT', 'OVERVIEW'])">
+                ✂️ 부분 화면 캡처 : <b>ctrl + ⬆shift + ☐||</b>
+              </span>
+              <span class="quick-pill highlight-pill" onclick="window.highlightKeyCombo(['ALT', '['])">
+                🪟 화면 좌우 분할 : <b>alt + [ , ]</b>
+              </span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'SEARCH'])">
+                🔠 Caps Lock (대문자) : <b>alt + 🔘 검색</b>
+              </span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SPACE'])">
+                🇰🇷 한영 전환 : <b>ctrl + space</b> / <b>한영</b>
+              </span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['ALT', 'BACKSPACE'])">
+                🗑️ Del (삭제) : <b>alt + backspace</b>
+              </span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['CTRL', 'SHIFT', 'B'])">
+                🔖 북마크 바 : <b>ctrl + ⬆shift + B</b>
+              </span>
+              <span class="quick-pill" onclick="window.highlightKeyCombo(['SEARCH', 'V'])">
+                📋 다중 복사 : <b>🔘 검색 + V</b>
+              </span>
             </div>
 
             <!-- Live Key Inspector Box -->

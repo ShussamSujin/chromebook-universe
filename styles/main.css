@@ -1177,27 +1177,6 @@ body {
 }
 [data-theme="light"] .group-hanyoung { background: #f3e8ff; color: #6b21a8 !important; }
 
-/* Floating pills matching user diagram */
-.kb-float-pill {
-  position: absolute;
-  bottom: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 4px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 10;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-}
-
-.kb-float-pill.orange { background: #ea580c; color: #ffffff; }
-.kb-float-pill.purple { background: #9333ea; color: #ffffff; }
-.kb-float-pill.yellow { background: #ca8a04; color: #ffffff; }
-.kb-float-pill.blue { background: #0284c7; color: #ffffff; }
-
 .kb-key.wide-1 { min-width: 65px; }
 .kb-key.wide-2 { min-width: 85px; }
 .kb-key.spacebar { min-width: 240px; }
@@ -1216,7 +1195,7 @@ body {
   padding: 0;
 }
 
-/* Quick shortcut pills bar */
+/* Quick shortcut pills bar (Clean & Structured below Keyboard) */
 .kb-quick-pills-bar {
   display: flex;
   align-items: center;
@@ -1224,38 +1203,74 @@ body {
   gap: 0.6rem;
   flex-wrap: wrap;
   margin-top: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .quick-pill {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-glass-hover);
   color: var(--text-primary);
-  padding: 0.4rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.825rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-pill b {
+  color: var(--g-blue-light);
+  font-weight: 700;
+}
+
+.quick-pill.highlight-pill {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+}
+
+.quick-pill.highlight-pill b {
+  color: #ffffff;
 }
 
 .quick-pill:hover {
   background: var(--g-blue);
   color: #ffffff;
+  border-color: var(--g-blue);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.quick-pill:hover b {
+  color: #ffffff;
 }
 
 [data-theme="light"] .quick-pill {
-  background: #f1f5f9;
+  background: #ffffff;
   border-color: #cbd5e1;
   color: #1e293b;
 }
 
+[data-theme="light"] .quick-pill b {
+  color: #2563eb;
+}
+
+[data-theme="light"] .quick-pill.highlight-pill {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
 [data-theme="light"] .quick-pill:hover {
   background: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="light"] .quick-pill:hover b {
   color: #ffffff;
 }
 
