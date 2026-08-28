@@ -1,0 +1,690 @@
+/* ==========================================================================
+   Chromebook Universe - Virtual ChromeOS Desktop Simulator Styles
+   ========================================================================== */
+
+.simulator-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 2rem auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 40px var(--g-blue-glow);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0f172a;
+}
+
+/* ChromeOS Laptop Bezel Frame */
+.sim-bezel {
+  background: #11141c;
+  padding: 12px 12px 14px 12px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-webcam-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8px;
+  gap: 8px;
+}
+
+.sim-webcam-lens {
+  width: 7px;
+  height: 7px;
+  background: #232a3b;
+  border: 1px solid #3b4252;
+  border-radius: 50%;
+}
+
+.sim-webcam-led {
+  width: 4px;
+  height: 4px;
+  background: #10b981;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* ChromeOS Display Screen */
+.sim-screen {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  background: radial-gradient(circle at 80% 20%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Simulated Wallpaper Elements */
+.sim-wallpaper-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sim-art-shape1 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.35), rgba(219, 68, 85, 0.2));
+  filter: blur(80px);
+  top: -80px;
+  right: -50px;
+}
+
+.sim-art-shape2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.25), rgba(15, 157, 88, 0.25));
+  filter: blur(70px);
+  bottom: 20px;
+  left: 10%;
+}
+
+/* ChromeOS Virtual Desks Top Bar */
+.sim-desks-bar {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.desk-item {
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.desk-item.active {
+  background: rgba(59, 130, 246, 0.8);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+.desk-add-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.desk-add-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ChromeOS Desktop Workspace Area */
+.sim-workspace {
+  flex-grow: 1;
+  position: relative;
+  z-index: 5;
+  padding: 1rem;
+}
+
+/* Window Component */
+.sim-window {
+  position: absolute;
+  top: 55px;
+  left: 60px;
+  width: 620px;
+  height: 380px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 20;
+  animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.sim-window.active-window {
+  display: flex;
+  z-index: 25;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.win-titlebar {
+  height: 38px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  cursor: grab;
+}
+
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.win-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: all var(--transition-fast);
+}
+
+.win-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.win-btn.close:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.win-content {
+  flex-grow: 1;
+  background: #111827;
+  overflow-y: auto;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+/* ChromeOS Terminal Content */
+.terminal-body {
+  font-family: var(--font-mono);
+  color: #38bdf8;
+  line-height: 1.5;
+}
+
+.terminal-prompt {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.term-input {
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  outline: none;
+  flex-grow: 1;
+}
+
+/* ChromeOS Gemini Assistant Window */
+.gemini-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gemini-chat-area {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.gemini-msg {
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  max-width: 85%;
+  font-size: 0.825rem;
+  line-height: 1.4;
+}
+
+.gemini-msg.ai {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #e0f2fe;
+  align-self: flex-start;
+}
+
+.gemini-msg.user {
+  background: #2563eb;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.gemini-input-box {
+  display: flex;
+  gap: 6px;
+  background: #1f293d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  padding: 4px 8px 4px 12px;
+}
+
+.gemini-input-box input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+  flex-grow: 1;
+}
+
+.gemini-send-btn {
+  background: var(--g-blue);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   ChromeOS Shelf (Taskbar at Bottom)
+   ========================================================================== */
+.sim-shelf {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 48px;
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  width: calc(100% - 32px);
+  z-index: 30;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.shelf-launcher-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.shelf-launcher-btn:hover, .shelf-launcher-btn.active {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.launcher-icon-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #60a5fa;
+}
+
+.shelf-apps-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shelf-app-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: #f1f5f9;
+}
+
+.shelf-app-icon:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.shelf-app-icon.running::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background: #60a5fa;
+  border-radius: 50%;
+}
+
+.shelf-tray-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tray-phone-hub-btn, .tray-quicksettings-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tray-phone-hub-btn:hover, .tray-quicksettings-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   ChromeOS Launcher Slide-Up Panel
+   ========================================================================== */
+.sim-launcher-popup {
+  position: absolute;
+  bottom: 64px;
+  left: 20px;
+  width: 420px;
+  height: 440px;
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: none;
+  flex-direction: column;
+  z-index: 40;
+  animation: slideUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.sim-launcher-popup.open {
+  display: flex;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.launcher-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  margin-bottom: 1rem;
+}
+
+.launcher-search-box input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+  flex-grow: 1;
+}
+
+.launcher-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.launcher-app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.launcher-app-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.launcher-app-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.launcher-app-name {
+  font-size: 0.725rem;
+  color: #cbd5e1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70px;
+}
+
+/* ==========================================================================
+   ChromeOS Quick Settings Panel
+   ========================================================================== */
+.sim-quicksettings-popup {
+  position: absolute;
+  bottom: 64px;
+  right: 20px;
+  width: 320px;
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 40;
+  animation: slideUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.sim-quicksettings-popup.open {
+  display: flex;
+}
+
+.qs-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qs-toggles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.qs-toggle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.qs-toggle-btn.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.qs-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.qs-slider-group input[type="range"] {
+  flex-grow: 1;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Phone Hub Popup
+   ========================================================================== */
+.sim-phonehub-popup {
+  position: absolute;
+  bottom: 64px;
+  right: 120px;
+  width: 300px;
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: none;
+  flex-direction: column;
+  gap: 0.9rem;
+  z-index: 40;
+  animation: slideUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.sim-phonehub-popup.open {
+  display: flex;
+}
+
+.phonehub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phonehub-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #4ade80;
+}
+
+.phonehub-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.phonehub-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 6px;
+  font-size: 0.7rem;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.phonehub-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+}
