@@ -778,15 +778,15 @@ body {
 }
 
 /* ==========================================================================
-   Lineup & Device Matrix
+   Teacher Classroom Value Cards
    ========================================================================== */
-.lineup-grid {
+.classroom-reasons-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.5rem;
 }
 
-.lineup-card {
+.classroom-reason-card {
   background: var(--bg-glass-card);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-xl);
@@ -797,17 +797,13 @@ body {
   transition: all var(--transition-normal);
 }
 
-.lineup-card.featured {
-  border-color: var(--g-blue);
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.25);
-}
-
-.lineup-card:hover {
+.classroom-reason-card:hover {
   transform: translateY(-6px);
-  border-color: var(--border-glass-hover);
+  border-color: var(--g-blue-light);
+  box-shadow: var(--shadow-md);
 }
 
-.lineup-badge {
+.classroom-reason-badge {
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
@@ -820,57 +816,189 @@ body {
   border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
-.lineup-card.featured .lineup-badge {
-  background: var(--g-blue);
-  color: #ffffff;
+[data-theme="light"] .classroom-reason-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
-.lineup-title {
-  font-size: 1.4rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
-  padding-right: 4rem;
-}
-
-.lineup-target {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+.classroom-reason-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g-blue-light);
   margin-bottom: 1.25rem;
-  min-height: 42px;
+  border: 1px solid var(--border-glass);
 }
 
-.lineup-price {
-  font-size: 1.5rem;
+.classroom-reason-title {
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-glass);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
 }
 
-.lineup-specs {
-  list-style: none;
+.classroom-reason-subtitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--g-blue-light);
+  margin-bottom: 0.75rem;
+}
+
+.classroom-reason-desc {
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Chrome Window Split & Screen Control
+   ========================================================================== */
+.split-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.split-feature-card {
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  transition: all var(--transition-normal);
+}
+
+.split-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-glass-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.split-key-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.split-feature-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.split-feature-desc {
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.split-feature-tip {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #fbbf24;
+}
+
+[data-theme="light"] .split-feature-tip {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+/* ==========================================================================
+   Chrome Extensions & Classroom Apps Grid
+   ========================================================================== */
+.extensions-grid, .classroom-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.extension-card, .classroom-app-card {
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: all var(--transition-fast);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+}
+
+.extension-card:hover, .classroom-app-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glass-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.ext-header, .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.ext-icon-wrap, .app-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g-blue-light);
+  border: 1px solid var(--border-glass);
+}
+
+.ext-title, .app-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.ext-cat, .app-cat {
+  font-size: 0.75rem;
+  color: var(--g-blue-light);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.ext-desc, .app-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1rem;
   flex-grow: 1;
 }
 
-.lineup-spec-item {
-  display: flex;
-  font-size: 0.875rem;
+.ext-usecase {
+  font-size: 0.8rem;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
 }
 
-.spec-key {
-  width: 80px;
-  color: var(--text-muted);
-  flex-shrink: 0;
+[data-theme="light"] .ext-usecase {
+  background: #d1fae5;
+  color: #065f46;
 }
 
-.spec-val {
-  color: var(--text-primary);
-  font-weight: 500;
+[data-theme="light"] .classroom-reason-card,
+[data-theme="light"] .split-feature-card,
+[data-theme="light"] .extension-card,
+[data-theme="light"] .classroom-app-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
 }
 
 /* ==========================================================================
