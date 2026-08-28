@@ -1337,9 +1337,34 @@ body {
 }
 
 .footer-copy {
-  color: var(--text-muted);
-  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
   margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+.footer-mail-link {
+  color: var(--g-blue-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+.footer-mail-link:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+
+[data-theme="light"] .footer-copy {
+  color: #475569;
+}
+
+[data-theme="light"] .footer-mail-link {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .footer-mail-link:hover {
+  color: #2563eb;
 }
 
 /* ==========================================================================
